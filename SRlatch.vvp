@@ -1,0 +1,61 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001e6e8469a80 .scope module, "SRlatchtest" "SRlatchtest" 2 3;
+ .timescale -12 -12;
+v000001e6e84b5c00_0 .net "Q", 0 0, L_000001e6e84b5ca0;  1 drivers
+v000001e6e846bc00_0 .net "Qbar", 0 0, L_000001e6e8483880;  1 drivers
+v000001e6e846bca0_0 .var "R", 0 0;
+v000001e6e846bd40_0 .var "S", 0 0;
+S_000001e6e84b5890 .scope module, "dut" "simple_SR_Latch" 2 8, 3 1 0, S_000001e6e8469a80;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "S";
+    .port_info 1 /INPUT 1 "R";
+    .port_info 2 /OUTPUT 1 "Q";
+    .port_info 3 /OUTPUT 1 "Qbar";
+L_000001e6e84b5ca0 .functor NAND 1, v000001e6e846bca0_0, L_000001e6e8483880, C4<1>, C4<1>;
+L_000001e6e8483880 .functor NAND 1, v000001e6e846bd40_0, L_000001e6e84b5ca0, C4<1>, C4<1>;
+v000001e6e84b5a20_0 .net "Q", 0 0, L_000001e6e84b5ca0;  alias, 1 drivers
+v000001e6e8483120_0 .net "Qbar", 0 0, L_000001e6e8483880;  alias, 1 drivers
+v000001e6e84b5ac0_0 .net "R", 0 0, v000001e6e846bca0_0;  1 drivers
+v000001e6e84b5b60_0 .net "S", 0 0, v000001e6e846bd40_0;  1 drivers
+    .scope S_000001e6e8469a80;
+T_0 ;
+    %vpi_call 2 13 "$dumpfile", "SRlatch.vcd" {0 0 0};
+    %vpi_call 2 14 "$dumpvars", 32'sb00000000000000000000000000000000, S_000001e6e8469a80 {0 0 0};
+    %vpi_call 2 15 "$monitor", $time, "S=%b, R=%b, Q=%b, Qbar=%b", v000001e6e846bd40_0, v000001e6e846bca0_0, v000001e6e84b5c00_0, v000001e6e846bc00_0 {0 0 0};
+    %delay 5, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001e6e846bd40_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001e6e846bca0_0, 0, 1;
+    %delay 5, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001e6e846bd40_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001e6e846bca0_0, 0, 1;
+    %delay 5, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001e6e846bd40_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001e6e846bca0_0, 0, 1;
+    %delay 5, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001e6e846bd40_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001e6e846bca0_0, 0, 1;
+    %vpi_call 2 21 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    ".\SRlatch_tb.v";
+    ".\SRlatch.v";
